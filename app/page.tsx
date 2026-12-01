@@ -31,11 +31,11 @@ export default function Home() {
       <section className="mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 lg:py-20">
         <div className="max-w-2xl space-y-4 text-base leading-relaxed text-navy-70">
           <p>
-            Each tutorial is a group activity with ten to twelve questions in three
-            stages. Read the evidence in each stage, then answer the questions
-            on the control-room page. Solving a question reveals a debrief and
-            one character of the final code. Completing a stage unlocks the
-            next one.
+            Each tutorial is a group activity with twelve questions in three
+            stages of four. Read the evidence in each stage, then answer the
+            questions on the control-room page. Solving a question reveals a
+            debrief. Completing a stage unlocks the next one, and solving all
+            twelve completes the room.
           </p>
           <p>
             Work in a group and use the evidence to support each answer.

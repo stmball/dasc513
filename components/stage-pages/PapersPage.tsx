@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { PT_Serif } from "next/font/google";
 import type { EvidenceItem, EvidenceKind } from "@/lib/types";
-import { DocumentBody, DocumentHeader, DocumentTable, hashId } from "../document/DocumentChrome";
+import { DocumentBody, DocumentHeader, DocumentMedia, hashId } from "../document/DocumentChrome";
 import { GridDetailShell } from "./GridDetailShell";
 import { BackLink } from "./BackLink";
 import type { FormatPageProps } from "./types";
@@ -105,7 +105,7 @@ function estimatePages(item: EvidenceItem): number {
 }
 
 /** A committee paper's cover sheet: reference, classification and purpose
- * above the fold, then the same `DocumentHeader`/`DocumentBody`/`DocumentTable`
+ * above the fold, then the same `DocumentHeader`/`DocumentBody`/`DocumentMedia`
  * every other stage uses, dropped in untouched. */
 function PaperCover({ item, letter }: { item: EvidenceItem; letter: string }) {
   const ref = paperRef(item);
@@ -126,7 +126,7 @@ function PaperCover({ item, letter }: { item: EvidenceItem; letter: string }) {
       <DocumentHeader item={item} />
       <div className="px-6 py-5">
         <DocumentBody item={item} />
-        <DocumentTable item={item} />
+        <DocumentMedia item={item} />
       </div>
       <div className={`border-t border-dashed border-[#c9c2ac] bg-[#f6f2e6] px-6 py-2 text-[10px] text-[#8a8468] ${UI_FONT}`}>
         Circulated to committee members · {ref} · papers portal, this session only

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Source_Serif_4 } from "next/font/google";
 import type { EvidenceItem, EvidenceKind, Stage } from "@/lib/types";
-import { DocumentBody, DocumentTable, hashId } from "../document/DocumentChrome";
+import { DocumentBody, DocumentMedia, hashId } from "../document/DocumentChrome";
 import { GridDetailShell } from "./GridDetailShell";
 import { BackLink } from "./BackLink";
 import type { FormatPageProps } from "./types";
@@ -259,7 +259,7 @@ function Article({ item }: { item: EvidenceItem }) {
       </div>
       <div className="mt-6 border-t border-stone-200 pt-6">
         <DocumentBody item={item} />
-        <DocumentTable item={item} />
+        <DocumentMedia item={item} />
       </div>
     </article>
   );

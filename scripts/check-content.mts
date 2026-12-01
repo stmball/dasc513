@@ -1,5 +1,8 @@
 import { checkChallenge, codeMatches } from "../lib/answers.ts";
 import { allQuestions, allEvidence, stageIndexOfEvidence } from "../lib/sessions/helpers.ts";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
 import { biasSession } from "../lib/sessions/bias.ts";
 import { transparencySession } from "../lib/sessions/transparency.ts";
 import { footprintSession } from "../lib/sessions/footprint.ts";
@@ -11,9 +14,10 @@ const ok = (cond: boolean, msg: string) => {
   if (!cond) { fails++; console.log("  FAIL " + msg); }
 };
 
-// Default stage sizes; the bias room is built as 4 / 4 / 4 (twelve questions).
-const DEFAULT_STAGE_SIZES = [3, 3, 4];
-const STAGE_SIZES_BY_SLUG: Record<string, number[]> = { bias: [4, 4, 4] };
+// Every room is three stages of four questions (twelve in total) with no
+// override code (`noCode: true`).
+const DEFAULT_STAGE_SIZES = [4, 4, 4];
+const STAGE_SIZES_BY_SLUG: Record<string, number[]> = {};
 
 for (const s of sessions) {
   console.log(`\n${s.slug}`);
@@ -28,6 +32,7 @@ for (const s of sessions) {
   });
 
   // fragments spell the code, in stage order then question order
+  ok(Boolean(s.noCode), "session sets noCode");
   if (s.noCode) {
     ok(s.finalCode === "" && questions.every((q) => q.fragment === ""), "noCode session has no code or fragments");
   } else {
@@ -39,6 +44,20 @@ for (const s of sessions) {
 
   const ids = new Set(evidence.map((e) => e.id));
   ok(ids.size === evidence.length, "evidence ids unique");
+
+  // Figures are static files under public/; a typo'd src is a broken image
+  // nobody notices until a group opens the document.
+  const publicDir = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
+  for (const item of evidence) {
+    if (!item.figure) continue;
+    ok(item.figure.src.startsWith("/"), `${item.id} figure src is absolute`);
+    ok(
+      existsSync(join(publicDir, item.figure.src)),
+      `${item.id} figure ${item.figure.src} exists under public/`,
+    );
+    ok(item.figure.width > 0 && item.figure.height > 0, `${item.id} figure has dimensions`);
+    ok(item.figure.alt.trim().length > 0, `${item.id} figure has alt text`);
+  }
 
   let minutes = 0;
   s.stages.forEach((stage, stageIndex) => {

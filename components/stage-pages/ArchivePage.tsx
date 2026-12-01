@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 import type { EvidenceItem, EvidenceKind } from "@/lib/types";
-import { DocumentBody, DocumentHeader, DocumentTable, hashId } from "../document/DocumentChrome";
+import { DocumentBody, DocumentHeader, DocumentMedia, hashId } from "../document/DocumentChrome";
 import { GridDetailShell } from "./GridDetailShell";
 import { BackLink } from "./BackLink";
 import type { FormatPageProps } from "./types";
@@ -435,7 +435,7 @@ function RecordSheet({ item }: { item: EvidenceItem }) {
             <DocumentHeader item={item} />
             <div className="px-6 py-5">
               <DocumentBody item={item} />
-              <DocumentTable item={item} />
+              <DocumentMedia item={item} />
             </div>
           </div>
         </div>

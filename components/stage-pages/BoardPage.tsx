@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { EvidenceItem, EvidenceKind } from "@/lib/types";
-import { DocumentBody, DocumentTable, hashId } from "../document/DocumentChrome";
+import { DocumentBody, DocumentMedia, hashId } from "../document/DocumentChrome";
 import { GridDetailShell } from "./GridDetailShell";
 import { BackLink } from "./BackLink";
 import type { FormatPageProps } from "./types";
@@ -121,7 +121,7 @@ function ThreadPost({ item }: { item: EvidenceItem }) {
         </div>
         <div className="min-w-0 flex-1 bg-white px-4 py-4">
           <DocumentBody item={item} />
-          <DocumentTable item={item} />
+          <DocumentMedia item={item} />
         </div>
       </div>
       <div className="flex items-center justify-end gap-3 border-t border-[#A9B8C2] bg-[#F2F3F5] px-3 py-1.5 text-[11px] text-[#8a97a3]">

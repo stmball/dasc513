@@ -53,7 +53,11 @@ What each room must keep covering, by lecture:
   QRISK3/NEWS2/CURB-65, GOFAI, decision trees); global vs local; feature
   selection vs importance; PDP, ICE, ALE; SHAP summary/force/dependence; LIME;
   counterfactuals; surrogate models; imaging xAI (saliency, Grad-CAM, occlusion
-  sensitivity, attention); model cards; MHRA.
+  sensitivity, attention); model cards; MHRA. The transparency room assesses all
+  of this except imaging xAI and model cards, which it deliberately does not
+  question on (no radiograph figures ship with the tutorial, and the model-card
+  audit was swapped for a surrogate-model trial at the author's request);
+  Meridian's own model card still appears as evidence in Stage C.
 - **Week 11 (privacy/economics/environment).** Centralised, distributed,
   federated and split learning; weighted vs unweighted federated averaging;
   global vs local and personalised FL; Sweeney and re-identification;
@@ -79,8 +83,8 @@ conformal prediction.
 
 ## How a room works
 
-A session is built from three **stages** that unlock in sequence — 3
-questions, then 3, then 4 (**ten questions total**). Each stage is a themed
+A session is built from three **stages** that unlock in sequence — 4
+questions, then 4, then 4 (**twelve questions total**). Each stage is a themed
 pocket of **evidence** presented through a different in-world medium: an
 email inbox, a chat channel, a wiki, a blog, a marketing microsite, a
 service-desk ticket queue, or — always the final, largest stage — a formal
@@ -92,7 +96,7 @@ open and answerable in any order.
 
 **Each unlocked stage is its own page, at `/sessions/<slug>/<stageId>`, meant
 to be opened in a new tab.** The main session page (`/sessions/<slug>`) is a
-pure control room — brief, questions, code strip, and a launcher button per
+pure control room — brief, questions, and a launcher button per
 unlocked stage ("Open the inbox ↗" etc.) with a live read count — and holds
 no evidence of its own. The stage page is a full, self-contained fake
 application built to the medium named by its `format`: a real-feeling inbox,
@@ -110,11 +114,12 @@ locked placeholder, not its content.
   lecturer, not enforced by the UI beyond the validator's forward-reference
   check. Answer boxes are never disabled: a group can attempt any open
   question immediately, without having opened anything.
-- Solving a question reveals a debrief (the teaching content) and awards
-  **one character of the session's override code**.
+- Solving a question reveals a debrief (the teaching content).
 - Solving every question in a stage unlocks the next stage (and its page).
-- After all ten, students assemble the ten characters, in stage order then
-  question order, and enter the code back on the control-room page.
+- Solving all twelve completes the room and shows the finale debrief. There
+  is **no override code** any more: every session sets `noCode: true`, with
+  empty `fragment`s and an empty `finalCode`. (The code mechanic still exists
+  in the components for a session that omits `noCode`.)
 
 Progress is per-session in `localStorage` under `dasc513:progress:<slug>`. There
 is no backend, no login and no analytics; the whole app is statically
@@ -159,6 +164,9 @@ lib/
   accents.ts                Per-session accent FILL classes (written out in full)
 scripts/
   check-content.mts         Validates every session's data; run it after editing content
+  figures/make_figures.py   Regenerates the PNGs in public/figures (matplotlib)
+public/
+  figures/                  Charts and diagrams embedded as EvidenceItem.figure
 ```
 
 ## Editing content
@@ -168,11 +176,8 @@ generic; you should almost never need to touch them to change a tutorial.
 
 Rules the validator enforces (`npm run check:content`):
 
-- Three stages per session, sized 3, 3, 4 (ten questions total) — except the
-  **bias room, which is 4, 4, 4 (twelve questions)**; the exception lives in
-  `STAGE_SIZES_BY_SLUG` in `scripts/check-content.mts`. The question `fragment`
-  characters concatenated in stage order then question order must equal
-  `finalCode` (one character per question: 10, or 12 for bias).
+- Three stages per session, each of four questions (twelve in total), and
+  `noCode: true` with empty `fragment`s and an empty `finalCode`.
 - Every `question.evidenceIds` entry must exist in that question's own
   stage's `evidence` or an earlier stage's — never a later, still-locked
   stage's.
@@ -257,6 +262,14 @@ Conventions worth keeping:
   written as `body` paragraphs with a `**Name.**` lead per turn (the same
   `groupTurns` convention `DocumentChrome.tsx` already uses for ticket/forum
   kinds) rather than `thread` — `thread` is for `kind: "email"` only.
+- `EvidenceItem.figure` embeds a chart or diagram in the reading pane — a
+  model output, a plot, a scanned figure. Give it an absolute `src` under
+  `public/`, the file's intrinsic `width`/`height`, real `alt` text, and
+  optional `caption`/`footnote`; the validator checks the file exists. The two
+  in use both belong to transparency (`public/figures/`) and are generated by
+  `python3 scripts/figures/make_figures.py`, which sizes each figure in inches
+  so its labels survive being scaled down into the pane — edit the script and
+  the data's `width`/`height` together, never the PNG alone.
 - **A `chat`-format stage is exactly eight channels, and every item in it
   must be `kind: "transcript"`.** Four are real — the ones at least one
   question's `evidenceIds` draws on — and four are pure decoy: a whole
@@ -364,22 +377,18 @@ the script imports with explicit `.ts` extensions and `tsconfig.json` sets
 
 ## Known state / next steps
 
-- The bias room (`lib/sessions/bias.ts`) was rebuilt around twelve questions
-  (DPD, EOD, two bias-type questions, worst-case and mean-pairwise multiclass,
-  two oversampling, two undersampling, regression adjustment, threshold
-  adjustment) and sets `noCode: true`: no override code at all (no strip, no fragment
-  badges, no final entry). Solving all twelve questions completes the room and
-  shows the finale debrief. Its `fragment`s and `finalCode` are empty strings.
-
-- All four rooms run the three-stage, ten-question model (see *How a room
-  works*). Stage themes: bias = inbox → chat → archive; transparency = wiki →
+- All four rooms run the three-stage, twelve-question, no-code model (see
+  *How a room works*). Bias was rebuilt first (DPD, EOD, two bias-type
+  questions, worst-case and mean-pairwise multiclass, two oversampling, two
+  undersampling, regression adjustment, threshold adjustment); the other
+  three were then rebuilt against their lecture decks. Stage themes: bias = inbox → chat → archive; transparency = wiki →
   blog → archive; footprint = brochure → tickets → papers; uncertainty =
   pager → board → register — its own trio, built so the session doesn't
   repeat a format any of the other three sessions already use. All four
   still cover their full Week 9–12 curriculum list from *Alignment with the
-  lectures* — the ten-question expansion added depth (a dedicated
-  taxonomy/classification question in every Stage C) rather than dropping
-  anything.
+  lectures* — each room's questions map onto its lecture's topics, with
+  transparency's two deliberate omissions (imaging xAI, model cards) noted
+  above.
 - Stage pages, cross-tab progress sync, and the locked-stage guard have been
   spot-checked in a real browser across all eleven formats; the app has not
   been playtested as a live two-hour session end to end.

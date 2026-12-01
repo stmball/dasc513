@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { EvidenceItem, EvidenceKind, Stage } from "@/lib/types";
-import { DocumentBody, DocumentTable, hashId } from "../document/DocumentChrome";
+import { DocumentBody, DocumentMedia, hashId } from "../document/DocumentChrome";
 import { ListDetailShell } from "./ListDetailShell";
 import { BackLink } from "./BackLink";
 import type { FormatPageProps } from "./types";
@@ -92,7 +92,7 @@ function contributorColor(id: string): string {
 
 /** One wiki page: a slash breadcrumb, a byline bar with a contributor
  * initial and a kind badge standing in for Confluence's content-type icon, a
- * reused `DocumentBody`/`DocumentTable` for the actual prose (deliberately
+ * reused `DocumentBody`/`DocumentMedia` for the actual prose (deliberately
  * not `DocumentHeader`'s per-kind letterhead, which would read as a
  * different app entirely dropped onto a docs page), an "In this document"
  * panel pulled straight from the page's own field labels, and the
@@ -141,7 +141,7 @@ function DocsPage({
           </div>
           <div className="pt-6">
             <DocumentBody item={item} />
-            <DocumentTable item={item} />
+            <DocumentMedia item={item} />
           </div>
         </div>
         <div className="flex items-stretch justify-between gap-3 border-t border-[#DCDFE4] px-1 py-4 text-sm sm:px-2">

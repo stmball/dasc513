@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { EvidenceItem, EvidenceKind } from "@/lib/types";
-import { DocumentBody, DocumentHeader, DocumentTable, hashId } from "../document/DocumentChrome";
+import { DocumentBody, DocumentHeader, DocumentMedia, hashId } from "../document/DocumentChrome";
 import { GridDetailShell } from "./GridDetailShell";
 import { BackLink } from "./BackLink";
 import type { FormatPageProps } from "./types";
@@ -52,7 +52,7 @@ function folderOf(item: EvidenceItem): string {
 }
 
 /** A case file cover sheet: reference, severity and status above the fold,
- * then the same `DocumentHeader`/`DocumentBody`/`DocumentTable` every other
+ * then the same `DocumentHeader`/`DocumentBody`/`DocumentMedia` every other
  * stage uses, dropped in untouched. */
 function CaseFile({ item }: { item: EvidenceItem }) {
   const ref = caseRef(item);
@@ -80,7 +80,7 @@ function CaseFile({ item }: { item: EvidenceItem }) {
       <DocumentHeader item={item} />
       <div className="px-6 py-5">
         <DocumentBody item={item} />
-        <DocumentTable item={item} />
+        <DocumentMedia item={item} />
       </div>
       <div className="border-t border-dashed border-slate-300 bg-slate-50 px-6 py-2 text-[10px] text-slate-400">
         Logged in the assurance register · {ref} · this session only

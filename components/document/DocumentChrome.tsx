@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { EmailMessage, EvidenceItem, EvidenceKind } from "@/lib/types";
 import { Inline } from "../Inline";
 
@@ -579,6 +580,49 @@ export function DocumentTable({ item }: { item: EvidenceItem }) {
   );
 }
 
+/** A reproduced chart or diagram, sitting in the page the way a figure in a
+ * report appendix does: numbered-ish caption above, source note below. */
+export function DocumentFigure({ item }: { item: EvidenceItem }) {
+  const figure = item.figure;
+  if (!figure) return null;
+  return (
+    <figure className="mt-4">
+      {figure.caption ? (
+        <figcaption className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-600">
+          {figure.caption}
+        </figcaption>
+      ) : null}
+      <div className="overflow-hidden rounded border border-slate-200 bg-white">
+        <Image
+          src={figure.src}
+          alt={figure.alt}
+          width={figure.width}
+          height={figure.height}
+          unoptimized
+          className="h-auto w-full"
+        />
+      </div>
+      {figure.footnote ? (
+        <p className="mt-2 text-xs leading-relaxed text-slate-500">
+          <Inline text={figure.footnote} />
+        </p>
+      ) : null}
+    </figure>
+  );
+}
+
+/** The visual media a document carries, in the order a report prints them:
+ * the figure, then the table. Every format page renders this once per item
+ * rather than reaching for the two components separately. */
+export function DocumentMedia({ item }: { item: EvidenceItem }) {
+  return (
+    <>
+      <DocumentFigure item={item} />
+      <DocumentTable item={item} />
+    </>
+  );
+}
+
 /**
  * Each kind gets its own header chrome — a memo has a letterhead, an email
  * has a sender line, a ticket has a stub — so the dossier reads as a stack of
@@ -868,7 +912,7 @@ export function DocumentReader({ item }: { item: EvidenceItem }) {
         }
       >
         <DocumentBody item={item} />
-        <DocumentTable item={item} />
+        <DocumentMedia item={item} />
       </div>
       <div className="border-t border-slate-200 px-6 py-2.5 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
         {KIND_LABEL[item.kind]}

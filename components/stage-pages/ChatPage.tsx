@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { EvidenceItem } from "@/lib/types";
-import { DocumentTable, TranscriptBody, hashId } from "../document/DocumentChrome";
+import { DocumentMedia, TranscriptBody, hashId } from "../document/DocumentChrome";
 import { ListDetailShell } from "./ListDetailShell";
 import { BackLink } from "./BackLink";
 import type { FormatPageProps } from "./types";
@@ -294,7 +294,7 @@ export function ChatPage({ session, stage, opened, onOpen }: FormatPageProps) {
                 ✕
               </button>
             </div>
-            <DocumentTable item={selected} />
+            <DocumentMedia item={selected} />
           </div>
         </div>
       ) : null}

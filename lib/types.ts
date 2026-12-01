@@ -31,6 +31,21 @@ export interface EvidenceTable {
   footnote?: string;
 }
 
+/**
+ * A chart or diagram embedded in a document — a model output, a plot, a
+ * scanned figure. `width`/`height` are the file's intrinsic pixel size, used
+ * to reserve the right aspect ratio while the image loads. Files live in
+ * `public/` and are referenced by absolute path (`/figures/x.png`).
+ */
+export interface EvidenceFigure {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+  footnote?: string;
+}
+
 /** One message inside an email thread — its own from/to/date, the way a
  * single message reads inside a real Outlook/Gmail conversation view. */
 export interface EmailMessage {
@@ -52,6 +67,9 @@ export interface EvidenceItem {
    * `thread` is set. */
   body: string[];
   table?: EvidenceTable;
+  /** A chart or diagram the document reproduces: a model output, a plot, a
+   * figure from a report appendix. Rendered after the body, above the table. */
+  figure?: EvidenceFigure;
   /**
    * For `kind: "email"` only: when a document is really several messages —
    * an original plus a reply, a forward, a back-and-forth — set `thread`

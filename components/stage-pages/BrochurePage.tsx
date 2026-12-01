@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Space_Grotesk } from "next/font/google";
 import type { EvidenceItem, EvidenceKind } from "@/lib/types";
-import { DocumentBody, DocumentHeader, DocumentTable } from "../document/DocumentChrome";
+import { DocumentBody, DocumentHeader, DocumentMedia } from "../document/DocumentChrome";
 import { GridDetailShell } from "./GridDetailShell";
 import { BackLink } from "./BackLink";
 import { Inline } from "../Inline";
@@ -277,7 +277,7 @@ export function BrochurePage({ session, stage, opened, onOpen }: FormatPageProps
               <DocumentHeader item={selected} />
               <div className="pt-5">
                 <DocumentBody item={selected} />
-                <DocumentTable item={selected} />
+                <DocumentMedia item={selected} />
               </div>
             </article>
           ) : null

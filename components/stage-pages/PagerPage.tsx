@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { DocumentTable, TranscriptBody, hashId } from "../document/DocumentChrome";
+import { DocumentMedia, TranscriptBody, hashId } from "../document/DocumentChrome";
 import { ListDetailShell } from "./ListDetailShell";
 import { BackLink } from "./BackLink";
 import type { FormatPageProps } from "./types";
@@ -217,7 +217,7 @@ export function PagerPage({ session, stage, opened, onOpen }: FormatPageProps) {
                 ✕
               </button>
             </div>
-            <DocumentTable item={selected} />
+            <DocumentMedia item={selected} />
           </div>
         </div>
       ) : null}

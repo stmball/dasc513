@@ -6,7 +6,7 @@ import type { Session } from "@/lib/types";
 import { accents } from "@/lib/accents";
 import { codeMatches } from "@/lib/answers";
 import { FORMAT_LAUNCH_LABEL } from "@/lib/stageFormat";
-import { ALL_STAGES_UNLOCKED } from "@/lib/devFlags";
+import { ALL_STAGES_UNLOCKED, UNGATED_SESSIONS } from "@/lib/devFlags";
 import { useProgress } from "@/lib/progress";
 import { allQuestions } from "@/lib/sessions/helpers";
 import { Inline } from "./Inline";
@@ -30,7 +30,7 @@ export function SessionRunner({ session }: { session: Session }) {
   const stageSolved = (index: number) =>
     session.stages[index].questions.every((question) => solved.has(question.id));
   const stageUnlocked = (index: number) =>
-    ALL_STAGES_UNLOCKED || index === 0 || stageSolved(index - 1);
+    ALL_STAGES_UNLOCKED || UNGATED_SESSIONS.includes(session.slug) || index === 0 || stageSolved(index - 1);
 
   const allSolved = questions.every((question) => solved.has(question.id));
 

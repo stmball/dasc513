@@ -66,17 +66,17 @@ Also noted: slide 22 of the deck gives the year of Sweeney's re-identification a
 
 | # | Question | Type | Answer | Slides tested |
 |---|---|---|---|---|
-| 1 | Nobody needs a name | numeric | 3 patients | 22–23 (Sweeney; linkage; names removed is not enough) |
+| 1 | Nobody needs a name | single | Margaret Ellison → alcohol-related liver disease; David Price → cannot be pinned down (three-table linkage chain A → B → C) | 22–23 (Sweeney; linkage; names removed is not enough) |
 | 2 | Name the architecture | drag-and-drop | Network = federated; Unified = centralised; Layered = split; Parallel = distributed | 8–11, 27 (also 9, 10) |
-| 3 | Turning the privacy dial | numeric | ε = 4 | 24–26, 28 (differential privacy, ε, privacy vs utility) |
+| 3 | How big a crowd? | numeric | 6 percentage points (Option C) | 22–23, 28 (linkage; privacy vs utility). Replaced the differential-privacy question, which was removed after teaching problems |
 | 4 | Is bigger better? | single | Random forest (AUC 0.86, 1.5 Wh) | 4, 5, 35 (bigger is better; what are we optimising; model size) |
 | 5 | How much say does Trust E get? | numeric | about 95 times | 16–17 (unweighted vs weighted averaging) |
 | 6 | Global, local or fine-tuned? | single | Fine-tuned best everywhere; gain largest at Trust E | 19–21 (global vs local; fine-tuning; benefits of FL) |
-| 7 | The price of a search | numeric | £1,392 | 41–43 (hyperparameter searching; transfer learning); 3 (economic cost) |
-| 8 | What did stopping early stop? | single | Saved 390 GPU-hours; a late jump of 0.20 in validation accuracy was missed | 37–40 (iterations; early stopping; grokking) |
+| 7 | The price of a search | numeric | £4,368 more for the combined 48-configuration sweep | 41–43 (hyperparameter searching; transfer learning); 3 (economic cost) |
+| 8 | What did stopping early stop? | single | Saved about £936; a late jump from 0.71 to 0.91 in validation accuracy was missed | 37–40 (iterations; early stopping; grokking) |
 | 9 | 'We trained it once' | numeric | 12.8 days | 3, 34 (training vs inference; scale of training energy) |
 | 10 | Name the technique | drag-and-drop | E1 quantisation; E2 and E5 pruning / feature selection; E3 distillation; E4 transfer learning | 43, 47–51 (quantisation; pruning; distillation; transfer learning; also 45–46 small language models) |
-| 11 | The two-tier model | numeric | 0.734 Wh | 52–53 (model cascades; small models) |
+| 11 | The two-tier model | numeric | break-even escalation rate ≈ 23.4% against option B | 52–53 (model cascades; small models) |
 | 12 | Run it when the grid is clean | numeric | 13.6 kg CO₂e | 54–55 (carbon-aware training) |
 
 ## 5. Lecture topics deliberately not covered, with reasons
@@ -95,6 +95,6 @@ Also noted: slide 22 of the deck gives the year of Sweeney's re-identification a
 
 ## 6. Things I was unsure about
 
-- Slide 24 (differential privacy definition) and slide 20 (personalised FL definition) are images; question 3 relies only on "small ε means stronger privacy and weaker accuracy", which the privacy-vs-utility slide supports, and question 6 does not use the hybrid formula.
+- Slide 24 (differential privacy definition) and slide 20 (personalised FL definition) are images; question 3 no longer touches differential privacy at all, and question 6 does not use the hybrid formula.
 - Question 9's cumulative comparison (days until inference overtakes training) is arithmetic on the telemetry, not a lecture claim; the debrief says so explicitly.
 - Question 12 needs PUE and carbon intensity, which are not in the lecture; both are supplied in the evidence and flagged in the debrief.

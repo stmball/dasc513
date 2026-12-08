@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import type { Stage, Session } from "@/lib/types";
 import { accents } from "@/lib/accents";
-import { ALL_STAGES_UNLOCKED } from "@/lib/devFlags";
+import { ALL_STAGES_UNLOCKED, UNGATED_SESSIONS } from "@/lib/devFlags";
 import { useProgress } from "@/lib/progress";
 import { StageLockedPage } from "./StageLockedPage";
 import { InboxPage } from "./InboxPage";
@@ -29,6 +29,7 @@ export function StageExperience({ session, stage }: { session: Session; stage: S
 
   const unlocked =
     ALL_STAGES_UNLOCKED ||
+    UNGATED_SESSIONS.includes(session.slug) ||
     stageIndex === 0 ||
     session.stages[stageIndex - 1].questions.every((question) => solved.has(question.id));
 

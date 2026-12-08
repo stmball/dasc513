@@ -61,10 +61,13 @@ What each room must keep covering, by lecture:
 - **Week 11 (privacy/economics/environment).** Centralised, distributed,
   federated and split learning; weighted vs unweighted federated averaging;
   global vs local and personalised FL; Sweeney and re-identification;
-  differential privacy and ε; privacy vs utility; training vs inference cost,
+  privacy vs utility (via coarsening the extract); training vs inference cost,
   model size, dataset size, iterations, hyperparameter search; early stopping
   (and grokking); transfer learning; small language models; quantisation;
-  pruning; distillation; cascades; carbon-aware training.
+  pruning; distillation; cascades; carbon-aware training. The room
+  deliberately does **not** cover differential privacy or ε: it caused
+  significant problems in teaching and was removed at the author's request.
+  Don't reintroduce it.
 - **Week 12 (uncertainty).** Uncertainty / variability / error; aleatoric,
   epistemic, specification and distributional uncertainty; where uncertainty
   enters the pipeline; the law of total variance decomposition; bootstrapping

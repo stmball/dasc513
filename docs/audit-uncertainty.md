@@ -65,15 +65,15 @@ Formats unchanged (pager, board, register). Each stage is about half decoy.
 
 | # | Stage | Question | Type | Answer | Lecture slides / topic |
 |---|---|---|---|---|---|
-| 1 | A | Uncertainty, variability or error? | match | 2 uncertainty, 2 variability, 2 error | 9-12 |
+| 1 | A | How wrong was it, on average? | numeric | 4.9 months (mean signed error) | 9-12 |
 | 2 | A | Four kinds of not knowing | match | 2 per kind | 13-17 |
-| 3 | A | Where does it enter the pipeline? | match | 8 facts into 6 stages | 18-25, 27 |
-| 4 | A | What can be done about it? | multi | statements 1-4 | 2-3, 6-8, 17 |
+| 3 | A | Who never made it into the data? | numeric | 20.9% excluded (selection stage) | 18-25, 27 |
+| 4 | A | Which number did the family hear? | text | survival head | 2-3, 6-8, 17 |
 | 5 | B | Splitting the variance | numeric | 27.9% epistemic | 28-31 |
 | 6 | B | What resampling can and cannot see | multi | statements 1-5 | 32-39 |
-| 7 | B | A missing input, as a distribution | numeric | 35% | 24, 40-41 |
+| 7 | B | A missing input, as a distribution | text | median in the 8 to under 10 bin | 24, 40-41 |
 | 8 | B | Which method for which question? | match | 6 requests to 6 methods | 32-46 (bootstrap, CV, Monte Carlo, PSA, Bayesian, specification curve) |
-| 9 | C | Does the answer survive the choices? | numeric | 6 of 8 | 16, 45-46 |
+| 9 | C | Which choice mattered most? | text | performance status | 16, 45-46 |
 | 10 | C | Same ranking, different Brier score | numeric | 0.094 | 49-50, 52, 54 |
 | 11 | C | Does 0.31 mean 31%? | numeric | 3.64 percentage points | 3, 50-51, 53-54 |
 | 12 | C | What can recalibration fix? | multi | statements 1-4 | 3, 17, 50, 55 |
@@ -81,8 +81,8 @@ Formats unchanged (pager, board, register). Each stage is about half decoy.
 ## 4. Deck topics deliberately not covered as questions
 
 - **Slide 5 (why LLMs lack incentives):** present only as the overconfidence point in Q4 and Q12; no separate question, since it is context rather than a skill.
-- **Slides 26, 47, 56 (class activities):** the three classification questions (Q1-Q3) and the method-matching question (Q8) do the same job, but the room does not reproduce the in-class model activities.
-- **Slide 27 (what uncertainty should we quantify):** folded into Q3's pipeline categories.
+- **Slides 26, 47, 56 (class activities):** the classification question (Q2) and the method-matching question (Q8) do the same job, but the room does not reproduce the in-class model activities.
+- **Slide 27 (what uncertainty should we quantify):** folded into Q3 (selection) and the Stage A debriefs, which walk through the other pipeline stages.
 - **Slides 29-31 (decomposition figures from the OCT paper) and slide 33 (small vs large bootstrap):** images, no data to compute with.
 - **Bayesian methods and probabilistic sensitivity analysis:** tested at recognition level only (Q8). The slides give no formula beyond Bayes' theorem and a figure, so a calculation would need material beyond the lecture.
 - **Slide 36 fold size:** one statement in Q6 (two folds, too many folds) rather than a calculation.

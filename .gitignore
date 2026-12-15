@@ -42,3 +42,6 @@ next-env.d.ts
 
 # lecture source material (not for distribution)
 /lectures
+
+# Office lock files
+~$*
